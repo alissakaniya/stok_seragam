@@ -38,6 +38,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         $_SESSION['admin_id'] = $admin['id'];
         $_SESSION['admin_username'] = $admin['username'];
+        $_SESSION['flash_success'] = "Login berhasil! Selamat datang, " . $admin['username'] . ".";
 
         header("Location: dashboard.php");
         exit;

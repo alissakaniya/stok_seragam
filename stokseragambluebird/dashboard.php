@@ -2,6 +2,10 @@
 require_once 'config.php';
 wajibAdmin();
 
+// Flash message (ambil sekali, lalu hapus dari session)
+$flashSuccess = $_SESSION['flash_success'] ?? '';
+unset($_SESSION['flash_success']);
+
 $items = $conn->query("SELECT * FROM items ORDER BY nama_barang ASC")->fetch_all(MYSQLI_ASSOC);
 
 // Kelompokkan per barang, urutkan ukuran S → XXL
@@ -32,6 +36,7 @@ $terbaru = $conn->query("
     LIMIT 6
 ");
 ?>
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -43,6 +48,12 @@ $terbaru = $conn->query("
 <body>
 
 <?php include 'nav.php'; ?>
+
+<?php if ($flashSuccess): ?>
+    <div class="alert alert-success" id="flash-message">
+        <?= aman($flashSuccess) ?>
+    </div>
+<?php endif; ?>
 
 <div class="page-heading">
     <div>
@@ -179,5 +190,16 @@ $terbaru = $conn->query("
 </section>
 
 </main></div>
+
+<script>
+    const flash = document.getElementById('flash-message');
+    if (flash) {
+        setTimeout(() => {
+            flash.style.opacity = '0';
+            setTimeout(() => flash.remove(), 500);
+        }, 3000);
+    }
+</script>
+
 </body>
 </html>
